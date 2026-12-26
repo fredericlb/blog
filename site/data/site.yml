@@ -1,0 +1,46 @@
+# Chronicle site configuration — written by the CMS settings pages; hand-written comments and untouched keys are preserved
+
+# Content model version — the data layout this site is written in, independent of
+# the app version. Bumped only with a migration; see docs/versioning.md.
+contentModel: 1
+
+# Homepage settings (Template settings → Homepage)
+homepage:
+  siteName: frediver.se
+  siteDescription: Le blog de Fred
+  icpNumber: ''
+language:
+  enabled:
+    - fr
+appearance:
+  colorScheme: follow
+  lockColorScheme: false
+  accent: '#10b981'
+  font: sans
+  defaultPerformanceMode: auto
+  colorTint: off
+  colorTintStrength: 20
+rss: true
+analytics:
+  enabled: false
+  backend: ''
+  gaMeasurementId: ''
+  cloudflareToken: ''
+  umamiServerUrl: ''
+  umamiWebsiteId: ''
+  plausibleServerUrl: ''
+  plausibleDomain: ''
+  baiduId: ''
+post:
+  meta:
+    metaUpdated: true
+    metaStats: false
+    metaAiBadge: true
+    showTags: true
+  # La couverture sert de vignette dans les listes, pas dans l'article
+  cover:
+    list: true
+    detail: false
+  rails:
+    leftAlwaysFloat: false
+    rightAlwaysFloat: false

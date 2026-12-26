@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "chronicle:appearance",
+  "title": {
+    "en": "Appearance",
+    "zh-CN": "外观"
+  },
+  "type": "object",
+  "x-nav": {
+    "group": "template",
+    "icon": "palette",
+    "order": 2
+  },
+  "x-groups": {
+    "theme": {
+      "label": {
+        "en": "Theme",
+        "zh": "主题"
+      }
+    },
+    "background": {
+      "label": {
+        "en": "Background",
+        "zh-CN": "背景"
+      }
+    },
+    "branding": {
+      "label": {
+        "en": "Branding",
+        "zh-CN": "品牌资产"
+      }
+    },
+    "typography": {
+      "label": {
+        "en": "Typography",
+        "zh-CN": "字体"
+      }
+    },
+    "language": {
+      "label": {
+        "en": "Language",
+        "zh": "语言"
+      },
+      "order": 0
+    }
+  },
+  "properties": {
+    "language": {
+      "type": "object",
+      "x-widget": "language-manager",
+      "x-tab": "template-appearance",
+      "x-group": "language",
+      "x-order": 0,
+      "title": "Language Management",
+      "description": "Choose enabled language packs. One enabled pack builds a single-language site at the root; two or more enable locale routes.",
+      "x-title": {
+        "en": "Language Management",
+        "zh-CN": "语言管理"
+      },
+      "x-description": {
+        "en": "Choose enabled language packs. One enabled pack builds a single-language site at the root; two or more enable locale routes.",
+        "zh-CN": "选择启用的语言包。只启用一个语言包时构建根目录单语言站点；启用两个及以上时开启语言路由。"
+      },
+      "default": {
+        "enabled": ["zh-CN"]
+      },
+      "properties": {
+        "enabled": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["zh-CN"],
+          "title": "Enabled languages",
+          "description": "Ordered list of enabled template language packs. The first entry is the default language.",
+          "x-title": {
+            "en": "Enabled languages",
+            "zh-CN": "启用的语言"
+          },
+          "x-description": {
+            "en": "Ordered list of enabled template language packs. The first entry is the default language.",
+            "zh-CN": "按顺序启用的模板语言包；第一项是默认语言。"
+          }
+        }
+      }
+    },
+    "appearance": {
+      "type": "object",
+      "x-widget": "fieldset",
+      "title": "Appearance",
+      "properties": {
+        "colorScheme": {
+          "type": "string",
+          "default": "follow",
+          "enum": [
+            "light",
+            "dark",
+            "follow"
+          ],
+          "x-widget": "select",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 1,
+          "title": "Default Color Scheme",
+          "x-options": [
+            {
+              "value": "light",
+              "label": {
+                "en": "Light",
+                "zh-CN": "浅色"
+              }
+            },
+            {
+              "value": "dark",
+              "label": {
+                "en": "Dark",
+                "zh-CN": "深色"
+              }
+            },
+            {
+              "value": "follow",
+              "label": {
+                "en": "Follow System",
+                "zh-CN": "跟随系统"
+              }
+            }
+          ],
+          "x-title": {
+            "en": "Default Color Scheme",
+            "zh-CN": "默认配色"
+          }
+        },
+        "lockColorScheme": {
+          "type": "boolean",
+          "default": false,
+          "x-widget": "toggle",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 2,
+          "title": "Lock Color Scheme",
+          "description": "Fix the site to the default color scheme above and remove the unused color-scheme CSS at build time. Follow System keeps both schemes because the operating system still chooses.",
+          "x-title": {
+            "en": "Lock Color Scheme",
+            "zh-CN": "锁定配色"
+          },
+          "x-description": {
+            "en": "Fix the site to the default color scheme above and remove the unused color-scheme CSS at build time. Follow System keeps both schemes because the operating system still chooses.",
+            "zh-CN": "将站点固定在“默认配色”上方所选方案，并在构建时移除未启用的配色 CSS。默认配色为“跟随系统”时会保留两套样式，由系统决定。"
+          }
+        },
+        "accent": {
+          "type": "string",
+          "default": "#10b981",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "x-widget": "color",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 3,
+          "title": "Accent Color",
+          "x-title": {
+            "en": "Accent Color",
+            "zh-CN": "强调色"
+          }
+        },
+        "colorTint": {
+          "type": "string",
+          "default": "off",
+          "enum": [
+            "off",
+            "theme",
+            "custom"
+          ],
+          "x-widget": "select",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 4,
+          "title": "Color Wash",
+          "x-title": {
+            "en": "Color Wash",
+            "zh-CN": "色彩晕染"
+          },
+          "x-description": {
+            "en": "Blend one color into the page background and .mtl-container surfaces in both light and dark modes. Choose the theme accent or a custom color. Surface, inset and overlay materials keep their own colors.",
+            "zh-CN": "在浅色和深色模式下，将同一种颜色晕入页面背景和 .mtl-container 容器材质。可使用当前主题色或自定义颜色；surface、inset 与 overlay 材质保持原色。"
+          },
+          "x-options": [
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "zh-CN": "关闭"
+              }
+            },
+            {
+              "value": "theme",
+              "label": {
+                "en": "Theme Color",
+                "zh-CN": "主题色"
+              }
+            },
+            {
+              "value": "custom",
+              "label": {
+                "en": "Custom Color",
+                "zh-CN": "自定义颜色"
+              }
+            }
+          ]
+        },
+        "colorTintColor": {
+          "type": "string",
+          "default": "#10b981",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "x-widget": "color",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 5,
+          "x-visible-when": {
+            "field": "appearance.colorTint",
+            "equals": "custom"
+          },
+          "title": "Custom Wash Color",
+          "x-title": {
+            "en": "Custom Wash Color",
+            "zh-CN": "自定义晕染色"
+          },
+          "x-description": {
+            "en": "Used only when Color Wash is set to Custom Color.",
+            "zh-CN": "仅在色彩晕染设为“自定义颜色”时使用。"
+          }
+        },
+        "colorTintStrength": {
+          "type": "number",
+          "default": 20,
+          "minimum": 1,
+          "maximum": 100,
+          "multipleOf": 1,
+          "x-widget": "range",
+          "x-range": {
+            "min": 1,
+            "max": 100,
+            "step": 1
+          },
+          "x-unit": "%",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 6,
+          "x-visible-when": {
+            "field": "appearance.colorTint",
+            "notEquals": "off"
+          },
+          "title": "Color Wash Strength",
+          "x-title": {
+            "en": "Color Wash Strength",
+            "zh-CN": "色彩晕染程度"
+          },
+          "x-description": {
+            "en": "Relative wash strength from 1% to 100% (default 20%). At 100%, light mode mixes 12% and dark mode mixes 20%; the default 20% gives 2.4% light / 4% dark.",
+            "zh-CN": "色彩晕染的相对程度，范围 1%–100%，默认 20%。100% 时浅色模式混入 12%，深色模式混入 20%；默认 20% 对应浅色 2.4%、深色 4%。"
+          }
+        },
+        "font": {
+          "type": "string",
+          "default": "sans",
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ],
+          "x-widget": "select",
+          "x-tab": "template-appearance",
+          "x-group": "typography",
+          "x-order": 1,
+          "title": "Default Font",
+          "x-options": [
+            {
+              "value": "sans",
+              "label": {
+                "en": "Sans-serif",
+                "zh-CN": "无衬线体"
+              }
+            },
+            {
+              "value": "serif",
+              "label": {
+                "en": "Serif",
+                "zh-CN": "衬线体"
+              }
+            },
+            {
+              "value": "mono",
+              "label": {
+                "en": "Monospace",
+                "zh-CN": "等宽字体"
+              }
+            }
+          ],
+          "x-title": {
+            "en": "Default Font",
+            "zh-CN": "默认字体"
+          }
+        },
+        "fontSources": {
+          "type": "object",
+          "x-widget": "font-sources",
+          "x-tab": "template-appearance",
+          "x-group": "typography",
+          "x-order": 2,
+          "properties": {
+            "sans": {
+              "type": "object",
+              "properties": {
+                "family": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "serif": {
+              "type": "object",
+              "properties": {
+                "family": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "mono": {
+              "type": "object",
+              "properties": {
+                "family": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false,
+          "title": "Custom Fonts",
+          "x-title": {
+            "en": "Custom Fonts",
+            "zh-CN": "自定义字体"
+          },
+          "description": "Optional custom source for sans, serif and mono. Large font files can seriously degrade site performance.",
+          "x-description": {
+            "en": "Optional custom source for sans, serif and mono. Large font files can seriously degrade site performance.",
+            "zh-CN": "可选的自定义无衬线体、衬线体、等宽字体来源。过大的字体文件会严重拖慢网站性能。"
+          }
+        },
+        "defaultPerformanceMode": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "full",
+            "reduced"
+          ],
+          "x-widget": "select",
+          "x-tab": "template-appearance",
+          "x-group": "theme",
+          "x-order": 99,
+          "title": "Performance Mode",
+          "description": "Auto: detect device capability. Full: all effects. Reduced: disable blur/glow/heavy animations for lower-end devices.",
+          "x-options": [
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto",
+                "zh-CN": "自动"
+              }
+            },
+            {
+              "value": "full",
+              "label": {
+                "en": "Full Effects",
+                "zh-CN": "全效果"
+              }
+            },
+            {
+              "value": "reduced",
+              "label": {
+                "en": "Reduced",
+                "zh-CN": "流畅"
+              }
+            }
+          ],
+          "x-title": {
+            "en": "Performance Mode",
+            "zh-CN": "性能模式"
+          },
+          "x-description": {
+            "en": "Auto: detect device capability. Full: all effects. Reduced: disable blur/glow/heavy animations for lower-end devices.",
+            "zh-CN": "自动：根据设备性能自动调整特效呈现。全效果：显示所有动画、模糊、光晕等效果。流畅：禁用模糊/光晕等重效果以适配低端设备。"
+          }
+        },
+        "background": {
+          "type": "string",
+          "x-widget": "background-editor",
+          "x-group": "background",
+          "x-order": 0,
+          "title": "Background",
+          "x-persist": false,
+          "x-tab": "template-appearance",
+          "x-allow-video": true,
+          "x-title": {
+            "en": "Background Layers",
+            "zh-CN": "背景层"
+          }
+        },
+        "backgroundMeta": {
+          "type": "string",
+          "x-deprecated": "5.0.0",
+          "x-widget": "hidden",
+          "x-group": "background",
+          "x-order": 1,
+          "title": "Background Meta",
+          "x-persist": false,
+          "x-tab": "template-appearance",
+          "x-title": {
+            "en": "Background Meta",
+            "zh-CN": "背景元数据"
+          }
+        },
+        "baseColorLight": {
+          "type": "string",
+          "x-widget": "color",
+          "x-group": "background",
+          "x-order": 14,
+          "title": "Base Color (Light)",
+          "default": "",
+          "pattern": "^(|#[0-9a-fA-F]{6})$",
+          "x-allow-empty": true,
+          "x-tab": "template-appearance",
+          "x-file": "data/background/background.yml",
+          "x-title": {
+            "en": "Base Color (Light)",
+            "zh-CN": "底色（浅色）"
+          }
+        },
+        "baseColorDark": {
+          "type": "string",
+          "x-widget": "color",
+          "x-group": "background",
+          "x-order": 15,
+          "title": "Base Color (Dark)",
+          "default": "",
+          "pattern": "^(|#[0-9a-fA-F]{6})$",
+          "x-allow-empty": true,
+          "x-tab": "template-appearance",
+          "x-file": "data/background/background.yml",
+          "x-title": {
+            "en": "Base Color (Dark)",
+            "zh-CN": "底色（深色）"
+          }
+        },
+        "useAvatarAsIcon": {
+          "type": "boolean",
+          "default": false,
+          "x-widget": "toggle",
+          "x-tab": "template-appearance",
+          "x-group": "branding",
+          "x-order": 2,
+          "title": "Use Avatar as Icon",
+          "description": "When data/branding/ has no icon files, use the site profile avatar (data/avatar/site.*); if no site avatar exists, use the first image in data/avatar/ as the favicon and app icon.",
+          "x-title": {
+            "en": "Use Avatar as Icon",
+            "zh-CN": "用头像作为站点图标"
+          },
+          "x-description": {
+            "en": "When data/branding/ has no icon files, use the site profile avatar (data/avatar/site.*); if no site avatar exists, use the first image in data/avatar/ as the favicon and app icon.",
+            "zh-CN": "当 data/branding/ 下没有图标文件时，优先使用站主头像（data/avatar/site.*）；如果没有 site 头像，则使用 data/avatar/ 里的第一张图片作为 favicon 与应用图标。"
+          }
+        },
+        "brandingIcons": {
+          "type": "object",
+          "x-widget": "branding-editor",
+          "x-tab": "template-appearance",
+          "x-group": "branding",
+          "x-order": 1,
+          "title": "Site icons",
+          "description": "Upload favicon, Apple touch icon, PWA icons and the default OG image. Files are written directly to data/branding/.",
+          "x-title": {
+            "en": "Site icons",
+            "zh-CN": "站点图标"
+          },
+          "x-description": {
+            "en": "Upload favicon, Apple touch icon, PWA icons and the default OG image. Files are written directly to data/branding/.",
+            "zh-CN": "上传 favicon、Apple touch icon、PWA 图标和默认 OG 图片，文件直接写入 data/branding/。"
+          }
+        }
+      },
+      "x-tab": "template-appearance",
+      "x-title": {
+        "en": "Appearance",
+        "zh-CN": "外观"
+      }
+    }
+  },
+  "x-title": {
+    "en": "Appearance",
+    "zh-CN": "外观"
+  }
+}

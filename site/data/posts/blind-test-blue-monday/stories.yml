@@ -1,0 +1,5 @@
+# Carrousel affiché dans l'article ; les médias sont dans ce dossier
+- file: "blind-test-blue-monday"
+  width: 720
+  height: 1280
+  video: true

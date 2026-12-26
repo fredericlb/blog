@@ -1,0 +1,51 @@
+---
+export const prerender = true;
+
+export function getStaticPaths() {
+  // Only published legal pages get a route; drafts stay in the CMS/editor.
+  const legal = dataSource
+    .getPages()
+    .filter((page) => page.kind === 'legal' && page.visibility === 'visible');
+  return legal.map((page) => ({ params: { id: page.id } }));
+}
+
+import Layout from '../../components/layout/Layout.astro';
+import MarkdownPageArticle from '../../components/content/MarkdownPageArticle.astro';
+import { getTranslation, getLocale } from '../../utils/site/i18n';
+import { buildLocalizedPath, languageMode, toRouteLocale } from '../../utils/routing/routeLocale';
+import { loadSiteSettings } from '../../utils/site/siteSettings';
+import { dataSource } from '../../data';
+import { markdownExtras } from '../../utils/content/contentUtils';
+
+const locale = getLocale(Astro.locals);
+const routeLang = toRouteLocale(locale);
+const t = (key: string) => getTranslation(locale, key);
+const settings = await loadSiteSettings();
+
+const page = dataSource.getPage(String(Astro.params.id), routeLang);
+const pageTitle = page?.title || (locale === 'zh-CN' ? '法律条款' : "Mentions légales");
+const metaDescription = page?.summary
+  || (locale === 'zh-CN' ? '法律条款页面' : "Mentions légales");
+
+const alternates = languageMode === 'multi'
+  ? [...new Set([page?.lang, page?.sourceLang, ...(page?.translations || [])].filter(Boolean) as string[])]
+      .map((lang) => ({ hreflang: lang, href: buildLocalizedPath(lang, `/legal/${String(Astro.params.id)}/`) }))
+  : [];
+const mdExtras = markdownExtras(page?.compiledHtml || '');
+---
+
+<Layout title={pageTitle} settings={settings} locale={locale} meta={{ description: metaDescription, alternates }} mdExtras={mdExtras}>
+  <MarkdownPageArticle
+    title={pageTitle}
+    html={page?.compiledHtml || ''}
+    locale={locale}
+    empty={locale === 'zh-CN' ? '暂无内容。' : "Rien pour l'instant."}
+  />
+</Layout>
+
+<script>
+  import('../../utils/content/mathTooltip').then(({ initMathTooltip }) => {
+    initMathTooltip(document.querySelector('.chr-md'));
+  }).catch(() => {});
+</script>
+

@@ -1,0 +1,161 @@
+{
+  "app": {
+    "title": "frediver.se"
+  },
+  "nav": {
+    "home": "Accueil",
+    "posts": "Articles",
+    "settings": "Réglages",
+    "about": "À propos",
+    "legal": "Mentions légales",
+    "menu": "Menu",
+    "navigation": "Navigation",
+    "controls": "Réglages",
+    "toc": "Sommaire"
+  },
+  "inblog": {
+    "toc-title": "Sommaire",
+    "backToBlogs": "Retour aux articles",
+    "anonymousAuthor": "Anonyme",
+    "moreAuthors": " +{count}",
+    "wordSing": "{count} mot",
+    "wordPlural": "{count} mots",
+    "min": "min",
+    "created": "Publié le",
+    "updated": "Modifié le",
+    "words": "Mots",
+    "readingTime": "Lecture",
+    "aiGeneratedTip": "Cet article contient du contenu généré par IA",
+    "aiTranslatedTip": "Traduction par IA",
+    "copyMarkdown": "Copier le Markdown",
+    "viewMarkdown": "Voir la source",
+    "markdownSource": "Source Markdown",
+    "copyDone": "Copié",
+    "copyFailed": "Échec de la copie",
+    "close": "Fermer",
+    "back": "Retour",
+    "breadcrumb": "Fil d'Ariane",
+    "coverExpand": "Afficher l'image de couverture",
+    "coverCollapse": "Masquer l'image de couverture"
+  },
+  "misc": {
+    "backToTop": "Haut de page"
+  },
+  "blog": {
+    "featured": "À la une",
+    "collapse": "Réduire",
+    "expand": "Développer",
+    "viewAll": "Tous les articles à la une",
+    "filter": "Filtrer",
+    "allTags": "Tous les tags",
+    "sort": "Trier",
+    "sortNewest": "Plus récents",
+    "sortOldest": "Plus anciens",
+    "sortTitle": "Par titre",
+    "timeline": "Chronologie",
+    "expandAll": "Tout développer",
+    "exitTimeline": "Quitter la chronologie",
+    "clearFilter": "Effacer",
+    "back": "Tous les articles",
+    "resultsCount": "{count} articles",
+    "monthCount": "({count})",
+    "noMatchingPosts": "Aucun article ne correspond à ce filtre.",
+    "allPosts": "Tous les articles",
+    "loadingPosts": "Chargement des articles…",
+    "noPostsNote": "Aucun article pour l'instant.",
+    "daySuffix": ""
+  },
+  "home": {
+    "title": "frediver.se",
+    "tagline": "",
+    "viewBlogs": "Voir les articles",
+    "viewThemePost": "Lire l'article",
+    "noSummary": "",
+    "cardSubtitle": "",
+    "cardAuthorLine": "",
+    "defaultAuthorName": "Fred",
+    "metaDescription": "frediver.se, le blog de Fred",
+    "homepageArchitecture": "Organisation de la page d'accueil",
+    "readingLatest": "Lire le dernier article",
+    "browseAllPosts": "Parcourir tous les articles",
+    "scrollDown": "Descendre",
+    "filterByTags": "Filtrer par tag",
+    "articleCardTitle": "À la une",
+    "latestArticles": "Derniers articles",
+    "viewAll": "Tout voir",
+    "noPostsAvailable": "Aucun article.",
+    "authorInfo": "À propos de l'auteur",
+    "topicNavigation": "Par sujet",
+    "popularRecommended": "Populaires et recommandés",
+    "recommendedReading": "À lire",
+    "noRecommendedPosts": "Aucune recommandation pour l'instant.",
+    "recentUpdates": "Mises à jour récentes",
+    "updateTime": "Dernière mise à jour",
+    "unknownTime": "Inconnue",
+    "updateContent": "Changements",
+    "staleNotice": "Pas de nouveauté depuis un moment.",
+    "updatedApp": "Site mis à jour",
+    "newPost": "Nouvel article",
+    "updatedPost": "Article modifié",
+    "deletedPosts": "{count} articles supprimés",
+    "noRecentChanges": "Aucun changement récent",
+    "siteLinksAria": "Liens du site",
+    "rssSubscribe": "RSS",
+    "email": "E-mail",
+    "footerCopyright": "© {year} {siteTitle} · <备案号>",
+    "allRightsReserved": "Tous droits réservés",
+    "icpLabel": "",
+    "browseBlogs": "Parcourir les articles",
+    "browseBlogsDescription": "Les articles par ordre chronologique.",
+    "topicSearch": "Recherche par sujet",
+    "topicSearchDescription": "Suivre un sujet grâce aux tags.",
+    "aboutEntry": "À propos",
+    "aboutEntryDescription": "L'auteur et le site.",
+    "recentPublished": "Publiés récemment",
+    "viewPosts": "Voir les articles"
+  },
+  "file": {
+    "type": {
+      "audio": "Audio",
+      "video": "Vidéo",
+      "document": "Document",
+      "code": "Code/Texte",
+      "file": "Fichier"
+    }
+  },
+  "settings": {
+    "locale": {
+      "follow": "Langue du navigateur",
+      "zh": "中文（简体）",
+      "en": "English",
+      "fr": "Français"
+    }
+  },
+  "preview": {
+    "pdfUnsupported": "Ton navigateur ne peut pas afficher ce PDF. Tu peux le télécharger.",
+    "downloadPdf": "Télécharger le PDF",
+    "textLoading": "Chargement du texte…",
+    "textPreviewEmpty": "Fichier vide",
+    "textDecodeError": "Aperçu du texte impossible",
+    "truncated": "Tronqué",
+    "previewNotSupported": "Pas d'aperçu pour ce type de fichier.",
+    "mermaid": {
+      "downloadSvg": "Télécharger le SVG",
+      "split": "Vue partagée",
+      "code": "Code seul",
+      "preview": "Aperçu seul",
+      "notPrerendered": "Aucun SVG Mermaid pré-rendu."
+    }
+  },
+  "formula": {
+    "copied": "Formule copiée"
+  },
+  "date": {
+    "justNow": "à l'instant",
+    "minutesAgo": "il y a {count} min",
+    "hoursAgo": "il y a {count} h",
+    "yesterday": "hier",
+    "twoDaysAgo": "avant-hier",
+    "daysAgo": "il y a {count} j"
+  }
+}

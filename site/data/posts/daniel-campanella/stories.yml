@@ -1,0 +1,6 @@
+# Carrousel affiché dans l'article ; les médias sont dans ce dossier
+- file: "daniel-campanella"
+  width: 720
+  height: 1280
+  video: true
+  subtitles: true

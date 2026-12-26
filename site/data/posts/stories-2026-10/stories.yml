@@ -1,0 +1,16 @@
+# Carrousel affiché dans l'article ; les médias sont dans ce dossier
+- file: "008"
+  date: 2026-10-09T12:40:00+02:00
+  width: 540
+  height: 960
+  video: true
+- file: "021"
+  date: 2026-10-19T21:50:00+02:00
+  width: 540
+  height: 960
+  video: true
+  alt: "Ghinzu @ Transbordeur"
+- file: "038"
+  date: 2026-10-29T21:23:00+01:00
+  width: 810
+  height: 1440

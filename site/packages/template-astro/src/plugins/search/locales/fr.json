@@ -1,0 +1,31 @@
+{
+  "search": {
+    "search": "Rechercher",
+    "selectTags": "Choisir des tags",
+    "placeholder": "Rechercher…",
+    "noTags": "Aucun tag",
+    "done": "OK",
+    "loading": "Chargement…",
+    "noResults": "Aucun résultat.",
+    "selectedTags": "Sélection",
+    "resultsTitle": "Résultats",
+    "resultsCount": "{count} résultats",
+    "resultDescription": "Résultats pour {searchDescription}",
+    "items": "{count} résultat(s)",
+    "suggestionEmpty": "Aucune suggestion",
+    "allPosts": "Tout le contenu",
+    "reasonFriend": "L'histoire de {name}",
+    "reasonCollection": "Dans la collection « {name} »"
+  },
+  "home": {
+    "quickSearch": "Recherche rapide",
+    "tagCloud": "Tags",
+    "viewAllTags": "Voir tous les tags"
+  },
+  "tag": {
+    "featured": "À la une"
+  },
+  "nav": {
+    "search": "Recherche"
+  }
+}

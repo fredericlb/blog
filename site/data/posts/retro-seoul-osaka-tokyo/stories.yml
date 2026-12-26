@@ -1,0 +1,6 @@
+# Carrousel affiché dans l'article ; les médias sont dans ce dossier
+- file: "retro-seoul-osaka-tokyo"
+  width: 360
+  height: 640
+  video: true
+  subtitles: true

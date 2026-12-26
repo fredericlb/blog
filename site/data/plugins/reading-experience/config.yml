@@ -1,0 +1,20 @@
+enabled: true
+reading-experience:
+  readingExperience: true
+  toc:
+    enabled: true
+    inlineToc: true
+    tocFloat: true
+    mobileTocControl: true
+  endOfArticle:
+    share: false
+    shareChannels:
+      - twitter
+      - linkedin
+      - weibo
+    prevNextMode: both
+    prevNextScope: global
+    prevNext: true
+    relatedPosts: true
+    authorCard: false
+    prevNextOrder: desc

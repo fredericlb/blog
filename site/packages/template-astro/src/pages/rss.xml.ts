@@ -1,0 +1,160 @@
+import type { APIRoute } from 'astro';
+import { dataSource } from '../data';
+import { loadSiteSettings } from '../utils/site/siteSettings';
+import { buildLocalizedPath, getSiteBasePath } from '../utils/routing/routeLocale';
+import { withBase } from '../utils/routing/basePath';
+import { readStories } from '../plugins/stories/data';
+
+export const prerender = true;
+
+interface Post {
+  id: string;
+  title: string;
+  date: string;
+  updatedAt?: string;
+  summary?: string;
+  excerpt?: string;
+  description?: string;
+  content?: string;
+  html?: string;
+  tags?: string[];
+  author?: string;
+}
+
+function normalizeBaseUrl(rawUrl: unknown) {
+  const value = String(rawUrl || '').trim();
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value.replace(/\/$/, '');
+  return `https://${value.replace(/\/$/, '')}`;
+}
+
+function escapeXml(value: unknown) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function stripHtml(value: unknown) {
+  return String(value ?? '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function truncateText(value: string, maxLength = 240) {
+  if (value.length <= maxLength) return value;
+  return `${value.slice(0, maxLength).trimEnd()}…`;
+}
+
+function safeDateValue(value: unknown) {
+  const date = new Date(String(value || ''));
+  return Number.isNaN(date.getTime()) ? new Date(0) : date;
+}
+
+function buildSummary(post: Post) {
+  const raw = post.summary || post.excerpt || post.description || post.content || post.html || '';
+  return truncateText(stripHtml(raw));
+}
+
+function buildAbsoluteUrl(baseUrl: string, path: string) {
+  return new URL(path.startsWith('/') ? path : `/${path}`, baseUrl).href;
+}
+
+// Single RSS feed — canonical locale is zh (project default). Localized links
+// point to the zh route so the feed is consistent for all readers.
+const FEED_LOCALE = 'fr';
+
+function buildPostUrl(baseUrl: string, postId: string) {
+  const localizedPath = buildLocalizedPath(FEED_LOCALE, `/post/${encodeURIComponent(postId)}`);
+  return buildAbsoluteUrl(baseUrl, localizedPath);
+}
+
+/**
+ * Contenu complet pour <content:encoded> : stories puis texte, en adresses
+ * absolues. Beaucoup de lecteurs RSS retirent <video> : une vidéo devient son
+ * affiche suivie d'un lien.
+ */
+function buildContent(baseUrl: string, postId: string) {
+  const stories = readStories(postId).map((s) => {
+    const url = (ext: string) =>
+      escapeXml(buildAbsoluteUrl(baseUrl, withBase(`/post_attachment/${encodeURIComponent(postId)}/${s.file}.${ext}`)));
+    const image = `<img src="${url('webp')}" alt="${escapeXml(s.alt || (s.video ? 'Vidéo' : 'Story'))}" width="${s.width}" height="${s.height}" />`;
+    return s.video
+      ? `<p><a href="${url('mp4')}">${image}</a><br /><a href="${url('mp4')}">Voir la vidéo</a></p>`
+      : `<p>${image}</p>`;
+  });
+  const html = String(dataSource.getPostById(postId, FEED_LOCALE)?.compiledHtml || '')
+    .replace(/\b(src|href|poster)="(\/(?!\/)[^"]*)"/g, (_, attr, path) => `${attr}="${buildAbsoluteUrl(baseUrl, path)}"`);
+  return [...stories, html].join('\n').trim();
+}
+
+async function loadPosts(): Promise<Post[]> {
+  try {
+    return dataSource.getPublishedPosts('fr') as Post[];
+  } catch {
+    return [];
+  }
+}
+
+export const GET: APIRoute = async ({ site }) => {
+  const settings = await loadSiteSettings();
+  // Absolute links come from the deploy-time astro `site` config.
+  const baseUrl = site ? site.origin : '';
+  const siteTitle = String(settings?.siteName || 'Chronicle').trim();
+  const siteDescription = String(settings?.siteDescription || 'Latest posts from Chronicle').trim();
+  const feedTitle = `${siteTitle} RSS`;
+
+  const posts = await loadPosts();
+  const sortedPosts = [...posts].sort(
+    (a, b) => safeDateValue(b.updatedAt || b.date).getTime() - safeDateValue(a.updatedAt || a.date).getTime(),
+  );
+  const feedItems = sortedPosts.slice(0, 20);
+  const latestBuildDate = feedItems.length
+    ? safeDateValue(feedItems[0].updatedAt || feedItems[0].date).toUTCString()
+    : new Date().toUTCString();
+
+  const xml = `<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>${escapeXml(feedTitle)}</title>
+    <description>${escapeXml(siteDescription)}</description>
+    <link>${escapeXml(buildAbsoluteUrl(baseUrl, getSiteBasePath()))}</link>
+    <language>fr</language>
+    <lastBuildDate>${escapeXml(latestBuildDate)}</lastBuildDate>
+    <atom:link href="${escapeXml(buildAbsoluteUrl(baseUrl, getSiteBasePath() + 'rss.xml'))}" rel="self" type="application/rss+xml" />
+${feedItems.map((post) => {
+      const postUrl = buildPostUrl(baseUrl, post.id);
+      const title = escapeXml(post.title || 'Untitled');
+      const summary = escapeXml(buildSummary(post));
+      const pubDate = safeDateValue(post.date).toUTCString();
+      const categories = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
+
+      return `    <item>
+      <title>${title}</title>
+      <link>${escapeXml(postUrl)}</link>
+      <guid isPermaLink="true">${escapeXml(postUrl)}</guid>
+      <pubDate>${escapeXml(pubDate)}</pubDate>
+      <description>${summary}</description>
+      <content:encoded>${escapeXml(buildContent(baseUrl, post.id))}</content:encoded>${categories.map((tag) => `
+      <category>${escapeXml(tag)}</category>`).join('')}
+    </item>`;
+    }).join('\n')}
+  </channel>
+</rss>`;
+
+  return new Response(xml, {
+    headers: {
+      'Content-Type': 'application/rss+xml; charset=utf-8',
+      'Cache-Control': 'public, max-age=300',
+    },
+  });
+}

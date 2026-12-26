@@ -1,0 +1,74 @@
+---
+import './styles/stories.css';
+import { withBase } from '../../utils/routing/basePath';
+import { getTranslation } from '../../utils/site/i18n';
+import { readStories } from './data';
+
+const { post, locale } = Astro.props;
+const t = (key: string) => getTranslation(locale, `stories.${key}`);
+const stories = readStories(String(post.id));
+const url = (name: string) => withBase(`/post_attachment/${encodeURIComponent(post.id)}/${name}`);
+const format = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Paris' });
+---
+
+{stories.length > 0 && (
+  <section class="stories" aria-roledescription={t('role')} aria-label={t('label')}>
+    <ol class="stories__track" tabindex={stories.length > 1 ? 0 : undefined}>
+      {stories.map((s) => (
+        <li>
+          {s.video ? (
+            <video controls preload="none" playsinline width={s.width} height={s.height} poster={url(`${s.file}.webp`)} aria-label={s.alt ?? t('video')}>
+              <source src={url(`${s.file}.mp4`)} type="video/mp4" />
+              {s.subtitles && <track kind="captions" srclang="fr" label="Français" src={url(`${s.file}.vtt`)} />}
+            </video>
+          ) : (
+            <img loading="lazy" decoding="async" src={url(`${s.file}.webp`)} alt={s.alt ?? t('story')} width={s.width} height={s.height} />
+          )}
+          {s.date && <time datetime={new Date(s.date).toISOString()}>{format.format(new Date(s.date))}</time>}
+        </li>
+      ))}
+    </ol>
+    {stories.length > 1 && (
+      <div class="stories__nav" hidden>
+        <button type="button" data-step="-1">{t('prev')}</button>
+        <span data-position>{`1 / ${stories.length}`}</span>
+        <button type="button" data-step="1">{t('next')}</button>
+      </div>
+    )}
+  </section>
+)}
+
+<script>
+  function initStories() {
+    for (const root of document.querySelectorAll<HTMLElement>('.stories:not([data-ready])')) {
+      const nav = root.querySelector<HTMLElement>('.stories__nav');
+      if (!nav) continue;
+      root.dataset.ready = '';
+      const track = root.querySelector('ol')!;
+      const slides = [...track.children];
+      const position = nav.querySelector('[data-position]')!;
+      const buttons = [...nav.querySelectorAll<HTMLButtonElement>('[data-step]')];
+      let current = 0;
+      const update = () => {
+        position.textContent = `${current + 1} / ${slides.length}`;
+        for (const button of buttons) button.disabled = !slides[current + Number(button.dataset.step)];
+      };
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          track.scrollTo({ left: (current + Number(button.dataset.step)) * track.clientWidth });
+        });
+      }
+      track.addEventListener('scroll', () => {
+        const next = Math.round(track.scrollLeft / track.clientWidth);
+        if (next === current || !slides[next]) return;
+        slides[current].querySelector('video')?.pause();
+        current = next;
+        update();
+      }, { passive: true });
+      nav.hidden = false;
+      update();
+    }
+  }
+  initStories();
+  document.addEventListener('astro:page-load', initStories);
+</script>

@@ -1,0 +1,10 @@
+{
+  "stories": {
+    "label": "Stories",
+    "role": "carrousel",
+    "prev": "Précédente",
+    "next": "Suivante",
+    "story": "Story",
+    "video": "Vidéo"
+  }
+}

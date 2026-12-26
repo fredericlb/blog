@@ -1,0 +1,260 @@
+{
+  "indexVersion": 2,
+  "posts": [
+    {
+      "id": "blind-test-blue-monday",
+      "title": "J'anime un blind test le 23 Avril au @bluemonday.lyon !",
+      "date": "2026-03-11T13:13:00+01:00",
+      "tags": [
+        "Reel"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "Ça ira des genres les plus mainstreams aux plus niches, avec des thèmes qui (je l'espère) défieront même celleux qui se pensent imbattables…",
+      "cover": "blind-test-blue-monday.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "daniel-campanella",
+      "title": "Daniel campanella",
+      "date": "2026-04-10T16:42:00+02:00",
+      "tags": [
+        "Reel"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "",
+      "cover": "daniel-campanella.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "retro-seoul-osaka-tokyo",
+      "title": "Rétro cringe de notre balade à Séoul Osaka et Tokyo.",
+      "date": "2026-04-19T20:13:00+02:00",
+      "tags": [
+        "Reel"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "Fait sous Capcut, c'était horrible.",
+      "cover": "retro-seoul-osaka-tokyo.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2025-12",
+      "title": "Stories de décembre 2025",
+      "date": "2025-12-30T23:45:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "2 stories",
+      "cover": "007.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-01",
+      "title": "Stories de janvier 2026",
+      "date": "2026-01-26T07:51:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "4 stories",
+      "cover": "012.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-02",
+      "title": "Stories de février 2026",
+      "date": "2026-02-28T10:05:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "24 stories",
+      "cover": "051.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-03",
+      "title": "Stories de mars 2026",
+      "date": "2026-03-13T21:43:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "4 stories",
+      "cover": "010.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-04",
+      "title": "Stories d'avril 2026",
+      "date": "2026-04-13T04:45:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "19 stories",
+      "cover": "004.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-05",
+      "title": "Stories de mai 2026",
+      "date": "2026-05-30T18:02:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "8 stories",
+      "cover": "006.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-06",
+      "title": "Stories de juin 2026",
+      "date": "2026-06-29T16:25:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "5 stories",
+      "cover": "008.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-07",
+      "title": "Stories de juillet 2026",
+      "date": "2026-07-30T23:21:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "3 stories",
+      "cover": "013.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-08",
+      "title": "Stories d'août 2026",
+      "date": "2026-08-30T19:37:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "24 stories",
+      "cover": "003.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-09",
+      "title": "Stories de septembre 2026",
+      "date": "2026-09-29T21:02:00+02:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "5 stories",
+      "cover": "024.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-10",
+      "title": "Stories d'octobre 2026",
+      "date": "2026-10-29T21:23:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "3 stories",
+      "cover": "008.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    },
+    {
+      "id": "stories-2026-12",
+      "title": "Stories de décembre 2026",
+      "date": "2026-12-02T23:42:00+01:00",
+      "tags": [
+        "Stories"
+      ],
+      "featured": false,
+      "status": "published",
+      "summary": "2 stories",
+      "cover": "002.webp",
+      "author": "$site$",
+      "authors": [
+        "$site$"
+      ],
+      "type": "article"
+    }
+  ]
+}

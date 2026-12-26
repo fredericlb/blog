@@ -1,0 +1,12 @@
+{
+  "postPage": {
+    "relatedPosts": "Articles liés",
+    "prevPost": "Précédent",
+    "nextPost": "Suivant",
+    "noPrev": "C'est le premier article",
+    "noNext": "C'est le dernier article"
+  },
+  "inblog": {
+    "aboutMe": "À propos de moi"
+  }
+}

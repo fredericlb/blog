@@ -1,0 +1,422 @@
+---
+import './styles.css';
+import ChronicleImage from '../../components/content/ChronicleImage.astro';
+import { resolveCarouselImage, type CarouselOptions } from './data';
+import { getTranslation } from '../../utils/site/i18n';
+import { withBase } from '../../utils/routing/basePath';
+
+interface Props {
+  slides: CarouselOptions['slides'];
+  options: CarouselOptions;
+  locale: string;
+  variant?: 'deck' | 'card';
+  mode?: 'cover' | 'split' | 'cards';
+  t?: (key: string) => string;
+  label?: string;
+}
+
+const props = Astro.props as Props;
+const { slides, options, locale, variant = 'deck', mode = 'cover' } = props;
+const t = props.t || ((key: string) => getTranslation(locale, key));
+const label = props.label || String(t('carousel.label'));
+const isCard = variant === 'card';
+const total = slides.length;
+const hasMultiple = total > 1;
+const slideLabel = (index: number) => String(t('carousel.slide'))
+  .replace('{current}', String(index + 1))
+  .replace('{total}', String(total));
+const dotLabel = (index: number) => String(t('carousel.goToSlide'))
+  .replace('{current}', String(index + 1))
+  .replace('{total}', String(total));
+const fallbackCta = String(t('carousel.learnMore'));
+const carouselRole = String(t('carousel.role'));
+const slideRole = String(t('carousel.roleSlide'));
+const deckImageSizes = '(max-width: 768px) 100vw, 1200px';
+---
+
+{total > 0 && (
+  <>
+  <section
+    class:list={['site-carousel', `site-carousel--${variant}`, mode === 'split' ? 'site-carousel--split' : '']}
+    data-site-carousel
+    data-autoplay={options.autoplay ? 'true' : 'false'}
+    data-interval={options.interval}
+    data-loop={options.loop ? 'true' : 'false'}
+    data-pause-on-hover={options.pauseOnHover ? 'true' : 'false'}
+    data-carousel-transition={options.transition}
+    data-parallax={options.parallax}
+    style={`--carousel-fit:${options.imageFit}`}
+    role="region"
+    aria-roledescription={carouselRole}
+    aria-label={label}
+    data-show-progress={options.showProgress ? 'true' : 'false'}
+  >
+    <div class="site-carousel__viewport" aria-live={options.autoplay ? 'off' : 'polite'}>
+      <div class="site-carousel__container">
+      {slides.map((slide, index) => (
+        <article
+          class:list={[
+            'site-carousel__slide',
+            index === 0 ? 'is-active' : '',
+            !slide.image ? 'site-carousel__slide--text-only' : '',
+            slide.placeholder ? 'site-carousel__slide--placeholder' : '',
+          ]}
+          data-carousel-slide
+          aria-roledescription={slideRole}
+          aria-label={slideLabel(index)}
+          aria-hidden={index !== 0 ? 'true' : 'false'}
+          inert={index !== 0 ? true : undefined}
+        >
+          {slide.image && (index === 0 ? (
+            <ChronicleImage
+              src={resolveCarouselImage(slide.image)}
+              alt={slide.alt || slide.title}
+              class="site-carousel__image"
+              usage={isCard ? 'carousel' : 'hero'}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              sizes={isCard ? '(max-width: 720px) 100vw, 360px' : deckImageSizes}
+            />
+          ) : (
+            /* Inert image markup: browsers still prefetch lazy images that are
+               stacked in the viewport. Keeping the other slides in a template
+               lets the first slide paint before any secondary image is fetched. */
+            <template data-carousel-image-template>
+              <ChronicleImage
+                src={resolveCarouselImage(slide.image)}
+                alt={slide.alt || slide.title}
+                class="site-carousel__image"
+                usage={isCard ? 'carousel' : 'hero'}
+                loading="lazy"
+                fetchpriority="low"
+                decoding="async"
+                sizes={isCard ? '(max-width: 720px) 100vw, 360px' : deckImageSizes}
+              />
+            </template>
+          ))}
+          <div class="site-carousel__shade" aria-hidden="true"></div>
+          <div class="site-carousel__content">
+            {!isCard && hasMultiple && options.showDots && (
+              <div class="site-carousel__dots site-carousel__dots--deck" role="tablist" aria-label={String(t('carousel.pagination'))}>
+                {slides.map((_, dotIndex) => (
+                  <button
+                    type="button"
+                    class:list={['site-carousel__dot', dotIndex === 0 ? 'is-active' : '']}
+                    data-carousel-dot
+                    data-carousel-index={dotIndex}
+                    role="tab"
+                    aria-selected={dotIndex === 0 ? 'true' : 'false'}
+                    aria-label={dotLabel(dotIndex)}
+                  >
+                    {options.showProgress ? <span class="site-carousel__dot-progress" aria-hidden="true"></span> : null}
+                  </button>
+                ))}
+              </div>
+            )}
+            {slide.title && (isCard ? <h3>{slide.title}</h3> : <h2>{slide.title}</h2>)}
+            {slide.description && <p>{slide.description}</p>}
+            {slide.link && (
+              <a
+                class="site-carousel__cta"
+                href={withBase(slide.link)}
+                target={slide.openInNewTab ? '_blank' : undefined}
+                rel={slide.openInNewTab ? 'noopener noreferrer' : undefined}
+                tabindex={index === 0 ? 0 : -1}
+              >
+                {slide.cta || fallbackCta}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+      </div>
+    </div>
+
+    {hasMultiple && options.showArrows && (
+      <div class="site-carousel__arrows">
+        <button type="button" class="site-carousel__arrow" data-carousel-prev aria-label={String(t('carousel.prev'))}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <button type="button" class="site-carousel__arrow" data-carousel-next aria-label={String(t('carousel.next'))}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+    )}
+
+    {isCard && hasMultiple && options.showDots && (
+      <div class="site-carousel__dots" role="tablist" aria-label={String(t('carousel.pagination'))}>
+        {slides.map((_, index) => (
+          <button
+            type="button"
+            class:list={['site-carousel__dot', index === 0 ? 'is-active' : '']}
+            data-carousel-dot
+          data-carousel-index={index}
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-label={dotLabel(index)}
+        >
+          {options.showProgress ? <span class="site-carousel__dot-progress" aria-hidden="true"></span> : null}
+        </button>
+        ))}
+      </div>
+    )}
+  </section>
+  </>
+)}
+
+<script>
+  import EmblaCarousel from 'embla-carousel'
+  import Autoplay from 'embla-carousel-autoplay'
+  import Fade from 'embla-carousel-fade'
+
+  (() => {
+    const carouselCleanups = new Set<() => void>()
+    const cleanupAllCarousels = () => {
+      for (const cleanup of [...carouselCleanups]) cleanup()
+    }
+    document.addEventListener('astro:before-swap', cleanupAllCarousels)
+
+    const initSiteCarousel = (root: ParentNode = document) => {
+      root.querySelectorAll<HTMLElement>('[data-site-carousel]').forEach((carousel) => {
+        if (carousel.dataset.carouselReady === '1') return
+        carousel.dataset.carouselReady = '1'
+        const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'))
+        if (slides.length < 2) return
+        const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]'))
+        const prevButtons = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-prev]'))
+        const nextButtons = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-next]'))
+        const loop = carousel.dataset.loop !== 'false'
+        const autoplayEnabled = carousel.dataset.autoplay !== 'false'
+        const interval = Math.max(2000, Number(carousel.dataset.interval) || 5000)
+        const pauseOnHover = carousel.dataset.pauseOnHover !== 'false'
+        const reducedMotion = (() => {
+          try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches } catch { return false }
+        })()
+        const configuredTransition = carousel.dataset.carouselTransition
+        const transition = reducedMotion && configuredTransition === 'slide'
+          ? 'fade'
+          : (configuredTransition === 'fade' || configuredTransition === 'instant' ? configuredTransition : 'slide')
+        const parsedParallax = Number(carousel.dataset.parallax)
+        const parallax = Number.isFinite(parsedParallax) ? Math.max(0, Math.min(200, Math.round(parsedParallax))) : 0
+        carousel.dataset.carouselTransition = transition
+        const events = new AbortController()
+        const { signal } = events
+        let cleaned = false
+        let progressRaf = 0
+        let autoplayDelays: number[] = []
+        let hoverPaused = false
+        let hoverRemaining: number | null = null
+        let hoverSnap = -1
+        let resumedSnap = -1
+
+        const hydrateSlide = (targetIndex: number) => {
+          const slide = slides[targetIndex]
+          const template = slide?.querySelector<HTMLTemplateElement>(':scope > template[data-carousel-image-template]')
+          if (!template) return
+          slide.replaceChild(template.content.cloneNode(true), template)
+        }
+
+        // Keep the first slide immediate and hydrate the others after the
+        // critical path; Embla needs all slides in the flow so it can measure
+        // and translate the container.
+        hydrateSlide(0)
+
+        const plugins = [
+          ...(autoplayEnabled
+            ? [Autoplay({
+                delay: (scrollSnaps) => {
+                  autoplayDelays = scrollSnaps.map(() => interval)
+                  return autoplayDelays
+                },
+                playOnInit: true,
+                stopOnFocusIn: false,
+                stopOnInteraction: false,
+                stopOnMouseEnter: false,
+                stopOnLastSnap: !loop,
+              })]
+            : []),
+          ...(transition === 'fade' ? [Fade()] : []),
+        ]
+        const embla = EmblaCarousel(carousel, {
+          container: '.site-carousel__viewport > .site-carousel__container',
+          loop,
+          align: 'start',
+          watchDrag: true,
+          watchFocus: false,
+          duration: transition === 'instant' ? 0 : 25,
+        }, plugins)
+        const autoplay = embla.plugins().autoplay
+        const viewport = carousel.querySelector<HTMLElement>('.site-carousel__viewport')
+        const smoothstep = (edge0: number, edge1: number, value: number) => {
+          const t = Math.max(0, Math.min(1, (value - edge0) / (edge1 - edge0)))
+          return t * t * (3 - 2 * t)
+        }
+        const applyParallax = () => {
+          if (transition !== 'slide' || !viewport) return
+          const viewportRect = viewport.getBoundingClientRect()
+          const width = viewportRect.width || 1
+          const factor = parallax / 100
+          slides.forEach((slide) => {
+            const content = slide.querySelector<HTMLElement>(':scope > .site-carousel__content')
+            if (!content) return
+            const left = slide.getBoundingClientRect().left - viewportRect.left
+            content.style.transform = `translate3d(${(factor - 1) * left}px, 0, 0)`
+            if (left < 0) {
+              const progress = Math.max(0, Math.min(1, -left / width))
+              content.style.opacity = String(1 - smoothstep(0, 0.55, progress))
+            } else {
+              const progress = Math.max(0, Math.min(1, 1 - left / width))
+              content.style.opacity = String(smoothstep(0.2, 0.85, progress))
+            }
+          })
+        }
+
+        const renderProgress = (progress: number) => {
+          const clamped = Math.max(0, Math.min(1, progress))
+          carousel.querySelectorAll<HTMLElement>('.site-carousel__dot.is-active .site-carousel__dot-progress').forEach((bar) => {
+            bar.style.transform = `scaleX(${clamped})`
+          })
+        }
+        const stopProgressLoop = () => {
+          if (progressRaf) { window.cancelAnimationFrame(progressRaf); progressRaf = 0 }
+        }
+        const tickProgress = () => {
+          progressRaf = 0
+          const remaining = autoplay?.timeUntilNext?.()
+          if (remaining == null) return
+          renderProgress(1 - Math.max(0, remaining) / interval)
+          progressRaf = window.requestAnimationFrame(tickProgress)
+        }
+        const startProgressLoop = () => {
+          stopProgressLoop()
+          if (!autoplay || !carousel.querySelector('.site-carousel__dot-progress')) return
+          const remaining = autoplay.timeUntilNext()
+          renderProgress(remaining == null ? 0 : 1 - Math.max(0, remaining) / interval)
+          progressRaf = window.requestAnimationFrame(tickProgress)
+        }
+        if (autoplayEnabled) carousel.dataset.carouselRunning = 'true'
+        else carousel.dataset.carouselRunning = 'false'
+        if (autoplay) {
+          embla.on('autoplay:timerset', startProgressLoop)
+          embla.on('autoplay:timerstopped', stopProgressLoop)
+          if (autoplay.isPlaying()) startProgressLoop()
+        }
+        const resetResumedDelay = () => {
+          if (resumedSnap !== -1) {
+            if (autoplayDelays[resumedSnap] !== undefined) autoplayDelays[resumedSnap] = interval
+            resumedSnap = -1
+          }
+        }
+
+        const updateSelection = () => {
+          const selected = embla.selectedScrollSnap()
+          if (resumedSnap !== -1 && selected !== resumedSnap) resetResumedDelay()
+          if (hoverPaused && hoverSnap !== -1 && selected !== hoverSnap) {
+            if (autoplayDelays[hoverSnap] !== undefined) autoplayDelays[hoverSnap] = interval
+            hoverRemaining = null
+            hoverSnap = -1
+          }
+          slides.forEach((slide, i) => {
+            const active = i === selected
+            slide.classList.toggle('is-active', active)
+            slide.setAttribute('aria-hidden', active ? 'false' : 'true')
+            slide.toggleAttribute('inert', !active)
+            slide.querySelectorAll<HTMLElement>('a, button').forEach((link) => {
+              if (active) link.removeAttribute('tabindex')
+              else link.setAttribute('tabindex', '-1')
+            })
+          })
+          dots.forEach((dot) => {
+            const active = Number(dot.dataset.carouselIndex) === selected
+            dot.classList.toggle('is-active', active)
+            dot.setAttribute('aria-selected', active ? 'true' : 'false')
+          })
+          prevButtons.forEach((button) => { button.disabled = !embla.canScrollPrev() })
+          nextButtons.forEach((button) => { button.disabled = !embla.canScrollNext() })
+          hydrateSlide(selected)
+          hydrateSlide((selected + 1) % slides.length)
+        }
+        embla.on('select', updateSelection).on('reInit', updateSelection)
+        updateSelection()
+        if (transition === 'slide') {
+          embla.on('scroll', applyParallax)
+          embla.on('select', applyParallax)
+          embla.on('settle', applyParallax)
+          embla.on('reInit', applyParallax)
+          applyParallax()
+        }
+        const pauseForHover = () => {
+          if (!autoplay) return
+          const timeLeft = autoplay.timeUntilNext()
+          if (timeLeft == null) return
+          hoverSnap = embla.selectedScrollSnap()
+          hoverRemaining = Math.max(1, timeLeft)
+          autoplay.stop()
+        }
+        if (autoplay) {
+          embla.on('pointerDown', resetResumedDelay)
+          embla.on('pointerUp', () => { if (hoverPaused) pauseForHover() })
+        }
+        if (autoplay && pauseOnHover) {
+          carousel.addEventListener('mouseenter', () => {
+            hoverPaused = true
+            pauseForHover()
+          }, { signal })
+          carousel.addEventListener('mouseleave', () => {
+            hoverPaused = false
+            if (hoverRemaining != null && hoverSnap === embla.selectedScrollSnap()) {
+              const remaining = Math.max(1, hoverRemaining)
+              const snap = hoverSnap
+              hoverRemaining = null
+              hoverSnap = -1
+              autoplayDelays[snap] = remaining
+              resumedSnap = snap
+              autoplay.play()
+            } else {
+              hoverRemaining = null
+              hoverSnap = -1
+              autoplay.play()
+            }
+          }, { signal })
+        }
+
+        const hydrateRemaining = () => {
+          if (cleaned) return
+          slides.forEach((_, i) => hydrateSlide(i))
+        }
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(hydrateRemaining, { timeout: 2500 })
+        } else {
+          window.setTimeout(hydrateRemaining, 300)
+        }
+
+        const cleanup = () => {
+          if (cleaned) return
+          cleaned = true
+          stopProgressLoop()
+          embla.destroy()
+          events.abort()
+          carouselCleanups.delete(cleanup)
+        }
+        carouselCleanups.add(cleanup)
+
+        prevButtons.forEach((button) => button.addEventListener('click', () => {
+          embla.scrollPrev()
+          autoplay?.reset()
+        }, { signal }))
+        nextButtons.forEach((button) => button.addEventListener('click', () => {
+          embla.scrollNext()
+          autoplay?.reset()
+        }, { signal }))
+        dots.forEach((dot) => dot.addEventListener('click', () => {
+          embla.scrollTo(Number(dot.dataset.carouselIndex) || 0)
+          autoplay?.reset()
+        }, { signal }))
+      })
+    }
+    initSiteCarousel()
+    document.addEventListener('astro:page-load', () => initSiteCarousel())
+  })()
+</script>

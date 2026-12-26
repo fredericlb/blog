@@ -1,0 +1,20 @@
+{
+  "name": "@chronicle/gen",
+  "version": "4.1.1",
+  "private": true,
+  "description": "Chronicle Gen — content generation: Astro builds, post indexing",
+  "type": "module",
+  "bin": {
+    "chronicle-gen": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "build": "node bin/cli.mjs build"
+  },
+  "dependencies": {
+    "tar": "8.1.12",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}
